@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lúmina | Tu tienda</title>
+  <meta name="description" content="Envíos a todo el país. Envío gratis en el GAM. Pago contra entrega." />
+  <style>
+    :root{ --brand:#3f5e59; --ink:#17211f; --cta:#25D366; --lightbrand:#557972; }
+    *{ box-sizing:border-box } html,body{ margin:0 }
+    body{ font-family:Arial,Helvetica,sans-serif; background:#f6f6f6; color:var(--ink) }
+
+    header{ background:#fff; border-bottom:1px solid #e9e9e9; position:sticky; top:0; z-index:10 }
+    .nav{ max-width:980px; margin:auto; display:flex; align-items:center; justify-content:space-between; padding:10px 16px }
+    .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:inherit }
+    .brand img{ height:65px; width:auto; border-radius:10px }
+    .brand strong{ color:var(--brand); font-size:1.3rem }
+    .badges{ display:flex; gap:8px; flex-wrap:wrap }
+    .badge{ font-size:.8rem; border:1px solid #e4e4e4; background:#fff; border-radius:999px; padding:6px 10px }
+
+    main{ max-width:980px; margin:auto; padding:18px }
+    .highlight{ background:#dff0ea; border-left:5px solid var(--brand); padding:10px 14px; border-radius:10px; font-weight:700; margin-bottom:20px }
+
+    .hero{
+      background:var(--lightbrand);
+      color:#fff;
+      border-radius:14px;
+      padding:30px 18px;
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:12px;
+      align-items:center;
+      box-shadow:0 4px 10px rgba(0,0,0,0.05);
+    }
+    .hero h1{ margin:0 0 8px; font-weight:600; font-size:1.8rem; color:#fff; }
+    .hero p{ margin:0; font-size:1rem; color:#e9f5f1; line-height:1.5; }
+    .hero img{ width:100%; border-radius:10px; object-fit:contain; opacity:0.95; }
+
+    h2{ margin:20px 0 10px }
+    .grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px }
+
+    .card{ background:#fff; border:1px solid #e9e9e9; border-radius:12px; overflow:hidden; transition:transform .2s }
+    .card:hover{ transform:translateY(-3px); box-shadow:0 4px 10px rgba(0,0,0,0.05) }
+    .card img{ width:100%; display:block }
+    .c{ padding:12px }
+    .k{ font-size:.78rem; color:#677 }
+    .t{ font-weight:700; margin:4px 0 }
+    .discount{ font-size:.85rem; color:#999; text-decoration:line-through; margin-right:6px }
+    .price-line{ display:flex; align-items:center; gap:6px; margin:6px 0 }
+    .p{ display:inline-block; background:#eef3f1; border:1px solid #dde6e2; border-radius:8px; padding:6px 10px; font-weight:700; color:#000 }
+
+    .thumbs{ display:flex; gap:8px; margin-top:10px }
+    .thumbs img{ width:56px; height:56px; object-fit:cover; border-radius:8px; border:1px solid #e2e2e2; cursor:pointer }
+
+    .btn{ display:inline-block; margin-top:10px; background:var(--cta); color:#fff; text-decoration:none; padding:10px 14px; border-radius:10px; font-weight:700 }
+
+    details{ background:#fff; border:1px solid #e9e9e9; border-radius:12px; padding:12px; margin:10px 0 }
+    details>summary{ cursor:pointer; font-weight:700 }
+
+    .sticky{ position:fixed; left:0; right:0; bottom:0; background:#fffffff2; border-top:1px solid #e9e9e9; padding:10px; display:flex; justify-content:center; z-index:20 }
+    .sticky a{ width:min(640px,92%); text-align:center }
+
+    footer{ max-width:980px; margin:18px auto 80px; color:#445 }
+
+    @media (max-width:800px){
+      .hero{ grid-template-columns:1fr; text-align:center }
+      .hero img{ margin-top:16px; max-width:200px; justify-self:center }
+      .grid{ grid-template-columns:1fr }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#">
+        <img src="lumina-logo.png" alt="Logo Lúmina"/>
+        <strong>Lúmina</strong>
+      </a>
+      <div class="badges">
+        <span class="badge">🚚 Envío gratis GAM</span>
+        <span class="badge">💵 Pago contra entrega</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="highlight">🚛 Envío gratis dentro del GAM · 💰 Pago contra entrega (pagás al recibir el producto)</div>
+
+    <section class="hero">
+      <div>
+        <h1>Más estilo, mejor día.</h1>
+        <p>Productos modernos, calidad y comodidad. Pedí por WhatsApp y recibí en todo el país.</p>
+      </div>
+      <img src="lumina-logo.png" alt="Logo principal de Lúmina">
+    </section>
+
+    <h2>Productos</h2>
+    <section class="grid">
+      <!-- Tiras -->
+      <article class="card">
+        <img id="main-tiras" src="tiras1.jpg" alt="Tiras 5D White"/>
+        <div class="c">
+          <div class="k">Cuidado personal</div>
+          <div class="t">Tiras 5D White</div>
+          <div class="price-line">
+            <span class="discount">₡7,990</span>
+            <span class="p">₡6,450</span>
+          </div>
+          <div class="thumbs">
+            <img src="tiras1.jpg" onclick="swap('main-tiras','tiras1.jpg')">
+            <img src="tiras2.jpg" onclick="swap('main-tiras','tiras2.jpg')">
+          </div>
+          <a class="btn" href="https://wa.me/50663226364?text=Hola%20Lúmina,%20quiero%20comprar%20Tiras%205D%20White%20(₡6,450)" target="_blank">Comprar por WhatsApp</a>
+        </div>
+      </article>
+
+      <!-- T9 -->
+      <article class="card">
+        <img id="main-t9" src="t9_1.jpg" alt="Máquina Vintage T9"/>
+        <div class="c">
+          <div class="k">Estilo & precisión</div>
+          <div class="t">Máquina Vintage T9</div>
+          <div class="price-line">
+            <span class="discount">₡7,990</span>
+            <span class="p">₡6,450</span>
+          </div>
+          <div class="thumbs">
+            <img src="t9_1.jpg" onclick="swap('main-t9','t9_1.jpg')">
+            <img src="t9_2.jpg" onclick="swap('main-t9','t9_2.jpg')">
+          </div>
+          <a class="btn" href="https://wa.me/50663226364?text=Hola%20Lúmina,%20quiero%20comprar%20Máquina%20Vintage%20T9%20(₡6,450)" target="_blank">Comprar por WhatsApp</a>
+        </div>
+      </article>
+    </section>
+
+    <h2>Preguntas rápidas</h2>
+    <details>
+      <summary>¿Hacen envíos?</summary>
+      <p>¡Sí! Enviamos a todo el país 🚚 y el envío es <strong>gratis dentro del GAM</strong>.</p>
+    </details>
+    <details>
+      <summary>¿Métodos de pago?</summary>
+      <p>Podés pagar con <strong>Sinpe Móvil</strong> o <strong>efectivo / pago contra entrega</strong> (pagás al recibir).</p>
+    </details>
+    <details>
+      <summary>¿Cómo compro?</summary>
+      <p>Presioná “Comprar por WhatsApp”, te atendemos en minutos y coordinamos tu envío.</p>
+    </details>
+    <details>
+      <summary>¿Tiempo de entrega?</summary>
+      <p>GAM: <strong>24–48 h</strong>. Resto del país depende de la mensajería (te confirmamos al pedir).</p>
+    </details>
+  </main>
+
+  <div class="sticky">
+    <a class="btn" href="https://wa.me/50663226364?text=Hola%20Lúmina,%20quiero%20comprar%20ahora" target="_blank">💬 Comprar por WhatsApp</a>
+  </div>
+
+  <footer>
+    © <span id="year"></span> Lúmina · Costa Rica · IG/TikTok:
+    <a href="https://www.instagram.com/lumina.cr_" target="_blank">@lumina.cr_</a>
+  </footer>
+
+  <script>
+    function swap(id, src){ document.getElementById(id).src = src; }
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
